@@ -769,5 +769,119 @@ document.getElementById('hug').onclick=()=>burst(25);
   document.addEventListener('keydown', function(e){ if(e.key==='Escape'&&win.classList.contains('on')) shut(); });
 })();
 </script>
+<style>/* MOBILE-FIX */
+  /* планшеты и телефоны: всё в столбик, по центру, с нормальными полями */
+  @media (max-width:1200px){
+    html,body{height:auto}
+    body{
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-start;
+      min-height:100vh;
+      padding:36px 20px 56px;
+      gap:0;
+    }
+  }
+
+  @media (max-width:600px){
+    body{padding:18px 12px 36px}
+
+    .card{
+      padding:28px 18px 24px;
+      border-radius:24px;
+      background:rgba(8,0,6,.72);
+      backdrop-filter:blur(14px);
+      box-shadow:0 0 50px rgba(255,45,135,.12), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+
+    .badge{
+      font-size:10px;
+      letter-spacing:.16em;
+      padding:6px 13px;
+      margin-bottom:22px;
+    }
+
+    h1{
+      font-size:clamp(26px,8.4vw,38px);
+      line-height:1.12;
+      margin-bottom:18px;
+    }
+    h1 span{
+      font-size:.38em;
+      letter-spacing:.2em;
+      margin-bottom:10px;
+    }
+
+    .text{
+      font-size:15px;
+      line-height:1.62;
+      margin-bottom:26px;
+    }
+    .text br{display:none}
+
+    .row{flex-direction:column;gap:11px;width:100%}
+    .btn{
+      width:100%;
+      justify-content:center;
+      font-size:14px;
+      padding:16px 20px;
+    }
+    .btn.small{width:100%;padding:14px 20px;font-size:12.5px}
+
+    .footer{
+      margin-top:30px;
+      font-size:10px;
+      letter-spacing:.14em;
+    }
+
+    /* таймеры: по две ячейки в ряд, чтобы подписи не сжимались */
+    .countdown{max-width:none;margin-bottom:24px}
+    .cd-title{font-size:10px;letter-spacing:.18em;margin-bottom:10px}
+    .cd-row{grid-template-columns:repeat(2,1fr);gap:8px}
+    .cd-cell{border-radius:14px;padding:12px 6px}
+    .cd-cell span{font-size:24px}
+    .cd-cell i{margin-top:5px;font-size:9px;letter-spacing:.1em}
+
+    /* фото-лента: одна колонка, сильно приглушена, чтобы не мешала тексту */
+    .belt{opacity:.22;gap:0;padding:0}
+    .belt-col:nth-child(2),.belt-col:nth-child(3),.belt-col:nth-child(4){display:none}
+
+    /* плеер */
+    .player-wrap{margin-top:20px}
+    .player{padding:18px 13px 16px;border-radius:22px}
+    .player-head{gap:10px;margin-bottom:12px}
+    .pl-tag{font-size:10px;letter-spacing:.16em;margin-bottom:4px}
+    .player h2{font-size:16px;line-height:1.25}
+    .pl-time{font-size:12px;padding:6px 12px}
+    .screen{border-radius:14px}
+    .placeholder{padding:16px}
+    .placeholder p{font-size:13px;margin-bottom:12px}
+    .bar{gap:10px;margin-top:12px}
+    .hint{font-size:11px;line-height:1.5}
+
+    /* окна письма и пожелания */
+    .letter-win,.wish-win{padding:12px}
+    .letter-card{border-radius:20px;max-height:88vh}
+    .letter-bar{padding:12px 14px}
+    .letter-body{font-size:15px;line-height:1.7;padding:18px 16px 8px;min-height:150px}
+    .letter-sign{padding:4px 16px 18px}
+    .wish-win{gap:18px}
+    .wish-card,.wish-inner{min-height:210px}
+    .wish-face{padding:24px 18px;border-radius:20px}
+    .wish-front .star{font-size:34px}
+    .wish-actions{width:100%;flex-direction:column;gap:10px}
+  }
+
+  @media (max-width:380px){
+    .card{padding:22px 14px 20px}
+    h1{font-size:24px}
+    .cd-cell span{font-size:21px}
+  }
+
+  /* на телефонах фоновая анимация легче — чтобы не тормозило */
+  @media (max-width:600px){
+    .glow{filter:blur(70px);opacity:.4}
+  }
+</style>
 </body>
 </html>
