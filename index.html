@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Тоне — с Новым годом!</title>
 <style>}}
 @font-face{font-family:'Manrope';font-style:normal;font-weight:300 600;font-display:swap;src:url('manrope.woff2') format('woff2');}}}
@@ -16,6 +16,7 @@
     --pink-soft:rgba(255,45,135,.35);
   }
   *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   html,body{height:100%}
   body{
     background:var(--bg);
@@ -23,6 +24,7 @@
     font-family:'Manrope',sans-serif;
     overflow-x:hidden;
     min-height:100vh;
+    min-height:100dvh;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -771,7 +773,20 @@ document.getElementById('hug').onclick=()=>burst(25);
 })();
 </script>
 <style>/* MOBILE-FIX */
-  /* планшеты и телефоны: всё в столбик, по центру, с нормальными полями */
+  /* ===== Телефоны и планшеты ===== */
+
+  /* удобный тап: без задержки и без «синей» подсветки */
+  body{-webkit-tap-highlight-color:transparent}
+  .btn,.letter-x,.wish-card{touch-action:manipulation}
+
+  /* на сенсорных экранах убираем «залипание» hover-эффектов */
+  @media (hover:none){
+    .btn:hover{transform:none}
+    .btn.ghost:hover{background:transparent;box-shadow:none}
+    .btn:active{transform:scale(.97)}
+  }
+
+  /* планшеты и телефоны: карточка и плеер друг под другом, по центру */
   @media (max-width:1200px){
     html,body{height:auto}
     body{
@@ -779,27 +794,45 @@ document.getElementById('hug').onclick=()=>burst(25);
       align-items:center;
       justify-content:flex-start;
       min-height:100vh;
+      min-height:100svh;
       padding:36px 20px 56px;
+      padding-left:max(20px, env(safe-area-inset-left));
+      padding-right:max(20px, env(safe-area-inset-right));
+      padding-bottom:calc(56px + env(safe-area-inset-bottom));
       gap:0;
     }
   }
 
+  @media (max-width:900px){
+    .card{padding:48px 34px;border-radius:28px}
+  }
+
   @media (max-width:600px){
-    body{padding:18px 12px 36px}
+    /* отступы с учётом выреза и полоски жестов (viewport-fit=cover) */
+    body{
+      padding:14px 12px 28px;
+      padding-top:max(14px, env(safe-area-inset-top));
+      padding-left:max(12px, env(safe-area-inset-left));
+      padding-right:max(12px, env(safe-area-inset-right));
+      padding-bottom:calc(28px + env(safe-area-inset-bottom));
+    }
 
     .card{
-      padding:28px 18px 24px;
+      padding:26px 16px 22px;
       border-radius:24px;
-      background:rgba(8,0,6,.72);
+      background:rgba(8,0,6,.74);
       backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
       box-shadow:0 0 50px rgba(255,45,135,.12), inset 0 1px 0 rgba(255,255,255,.06);
     }
 
     .badge{
       font-size:10px;
-      letter-spacing:.16em;
-      padding:6px 13px;
-      margin-bottom:22px;
+      line-height:1.4;
+      letter-spacing:.14em;
+      padding:7px 13px;
+      margin-bottom:20px;
+      max-width:100%;
     }
 
     h1{
@@ -816,39 +849,46 @@ document.getElementById('hug').onclick=()=>burst(25);
     .text{
       font-size:15px;
       line-height:1.62;
-      margin-bottom:26px;
+      margin-bottom:24px;
     }
     .text br{display:none}
 
-    .row{flex-direction:column;gap:11px;width:100%}
+    /* кнопки: в столбик, во всю ширину, удобные для пальца (>= 48px) */
+    .row{flex-direction:column;gap:10px;width:100%}
     .btn{
       width:100%;
       justify-content:center;
-      font-size:14px;
-      padding:16px 20px;
+      min-height:48px;
+      font-size:clamp(13px,3.6vw,14px);
+      line-height:1.3;
+      padding:14px 16px;
     }
-    .btn.small{width:100%;padding:14px 20px;font-size:12.5px}
+    .btn.small{width:100%;min-height:44px;padding:12px 18px;font-size:12.5px}
 
     .footer{
-      margin-top:30px;
+      margin-top:28px;
       font-size:10px;
       letter-spacing:.14em;
     }
 
-    /* таймеры: по две ячейки в ряд, чтобы подписи не сжимались */
-    .countdown{max-width:none;margin-bottom:24px}
-    .cd-title{font-size:10px;letter-spacing:.18em;margin-bottom:10px}
-    .cd-row{grid-template-columns:repeat(2,1fr);gap:8px}
-    .cd-cell{border-radius:14px;padding:12px 6px}
-    .cd-cell span{font-size:24px}
-    .cd-cell i{margin-top:5px;font-size:9px;letter-spacing:.1em}
+    /* таймеры: 4 ячейки в ряд, цифры не переносятся */
+    .countdown{max-width:none;margin-bottom:22px}
+    .cd-title{font-size:10px;letter-spacing:.16em;line-height:1.4;margin-bottom:10px}
+    .cd-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    .cd-cell{border-radius:14px;padding:11px 3px}
+    .cd-cell span{font-size:clamp(19px,5.6vw,24px);white-space:nowrap}
+    .cd-cell i{margin-top:5px;font-size:9px;letter-spacing:.08em}
 
     /* фото-лента: одна колонка, сильно приглушена, чтобы не мешала тексту */
-    .belt{opacity:.22;gap:0;padding:0}
+    .belt{opacity:.2;gap:0;padding:0}
     .belt-col:nth-child(2),.belt-col:nth-child(3),.belt-col:nth-child(4){display:none}
 
+    /* открытый подарок */
+    .surprise{font-size:15px;line-height:1.6}
+    .surprise.open{max-height:400px;margin-top:22px}
+
     /* плеер */
-    .player-wrap{margin-top:20px}
+    .player-wrap{margin-top:16px}
     .player{padding:18px 13px 16px;border-radius:22px}
     .player-head{gap:10px;margin-bottom:12px}
     .pl-tag{font-size:10px;letter-spacing:.16em;margin-bottom:4px}
@@ -860,28 +900,87 @@ document.getElementById('hug').onclick=()=>burst(25);
     .bar{gap:10px;margin-top:12px}
     .hint{font-size:11px;line-height:1.5}
 
-    /* окна письма и пожелания */
-    .letter-win,.wish-win{padding:12px}
-    .letter-card{border-radius:20px;max-height:88vh}
+    /* окно письма: тело прокручивается, крестик 44px */
+    .letter-win{
+      padding:12px;
+      padding-top:max(12px, env(safe-area-inset-top));
+      padding-bottom:max(12px, env(safe-area-inset-bottom));
+    }
+    .letter-card{border-radius:20px;max-height:88vh;max-height:88dvh}
     .letter-bar{padding:12px 14px}
-    .letter-body{font-size:15px;line-height:1.7;padding:18px 16px 8px;min-height:150px}
-    .letter-sign{padding:4px 16px 18px}
-    .wish-win{gap:18px}
+    .letter-bar .dots,.letter-x{flex:none}
+    .letter-title{font-size:10px;letter-spacing:.18em}
+    .letter-x{width:44px;height:44px;font-size:20px}
+    .letter-body{
+      flex:1 1 auto;
+      min-height:min(170px, 28dvh);
+      font-size:15px;
+      line-height:1.7;
+      padding:18px 16px 8px;
+      -webkit-overflow-scrolling:touch;
+      overscroll-behavior:contain;
+    }
+    .letter-sign{padding:4px 16px 18px;font-size:12px}
+
+    /* окно пожелания: можно прокрутить, если не помещается в экран */
+    .wish-win{
+      gap:18px;
+      padding:16px 12px;
+      padding-bottom:calc(16px + env(safe-area-inset-bottom));
+      justify-content:flex-start;
+      overflow-y:auto;
+      -webkit-overflow-scrolling:touch;
+      overscroll-behavior:contain;
+    }
+    .wish-head{margin-top:auto}
+    .wish-actions{margin-bottom:auto}
     .wish-card,.wish-inner{min-height:210px}
     .wish-face{padding:24px 18px;border-radius:20px}
     .wish-front .star{font-size:34px}
-    .wish-actions{width:100%;flex-direction:column;gap:10px}
+    .wish-actions{width:auto;flex-direction:row;justify-content:center;gap:12px}
+    .wish-actions .btn{width:auto;min-width:170px;padding:14px 26px}
+
+    /* подпись «нажми, чтобы закрыть» у салюта */
+    #finale .fin-close{bottom:calc(18px + env(safe-area-inset-bottom))}
+
+    /* фоновая анимация легче — чтобы не тормозило */
+    .glow{filter:blur(70px);opacity:.4}
   }
 
   @media (max-width:380px){
-    .card{padding:22px 14px 20px}
+    .card{padding:22px 12px 20px}
     h1{font-size:24px}
-    .cd-cell span{font-size:21px}
+    .cd-cell{padding:10px 2px}
+    .cd-cell span{font-size:19px}
+    .cd-cell i{font-size:8.5px;letter-spacing:.04em}
+    .btn{font-size:13px;padding:14px 12px}
   }
 
-  /* на телефонах фоновая анимация легче — чтобы не тормозило */
-  @media (max-width:600px){
-    .glow{filter:blur(70px);opacity:.4}
+  /* телефон в горизонтальном положении: компактнее, чтобы влезало в высоту */
+  @media (max-height:520px) and (orientation:landscape){
+    body{
+      padding:14px 16px 24px;
+      padding-left:max(16px, env(safe-area-inset-left));
+      padding-right:max(16px, env(safe-area-inset-right));
+    }
+    .card{padding:26px 26px 22px;border-radius:24px}
+    .badge{margin-bottom:16px}
+    .countdown{margin-bottom:18px}
+    .cd-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .cd-cell span{font-size:22px}
+    h1{font-size:32px;margin-bottom:14px}
+    .text{font-size:15px;margin-bottom:20px}
+    .row{flex-direction:row;flex-wrap:wrap;gap:10px}
+    .row .btn{width:auto;padding:13px 22px;font-size:13px}
+    .footer{margin-top:22px}
+    .letter-card{max-height:92vh;max-height:92dvh}
+    .wish-win{gap:12px;padding:10px}
+    .wish-card,.wish-inner{min-height:180px}
+  }
+
+  /* если пользователь просил меньше движения — выключаем фоновые анимации */
+  @media (prefers-reduced-motion:reduce){
+    .belt-col,.glow,.btn::after{animation:none}
   }
 </style>
 </body>
